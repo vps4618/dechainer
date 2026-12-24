@@ -1,0 +1,29 @@
+name: Build Sinhala APK
+on:
+  push:
+    branches: [build/sinhala-apk]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7          # get the code
+      - uses: actions/setup-java@v6        # install Java 21, which the app needs
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+      - run: bash ./gradlew :app:assembleDebug        # build the app
+      - uses: actions/upload-artifact@v7              # offer the APK as a download
+        with:
+          name: dechainer-si-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
+      - run: bash ./gradlew :app:lintDebug            # Android's own checker
+        continue-on-error: true
+      - run: bash ./gradlew :app:testDebugUnitTest    # the project's existing tests
+      - uses: actions/upload-artifact@v7              # reports from the two checks
+        if: always()
+        with:
+          name: reports
+          path: app/build/reports/
