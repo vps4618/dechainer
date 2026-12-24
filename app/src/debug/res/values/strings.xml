@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fork only: a different name for the test copy, so it is not confused with the official app. -->
+<resources>
+    <string name="app_name" translatable="false">Déchaîner TEST</string>
+</resources>

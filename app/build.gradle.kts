@@ -67,6 +67,9 @@ android {
                 signingConfig = signingConfigs.getByName("dechainer")
             }
         }
+        debug {
+            applicationIdSuffix = ".sitest"   // fork only: test copy installs beside the official app
+        }
         release {
             if (releaseStoreFile != null) {
                 signingConfig = signingConfigs.getByName("dechainer")
